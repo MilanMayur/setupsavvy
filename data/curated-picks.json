@@ -1,7 +1,7 @@
 [
     {
         "title": "best-10-processors-for-gaming-2025",
-        "category": "processors",
+        "category": "processor",
         "ids": [
             "intel-core-i5-14600kf",
             "intel-core-i5-13600k",
@@ -17,7 +17,7 @@
     },
     {
         "title": "best-10-desks-for-wfh-gaming-study",
-        "category": "tables",
+        "category": "table",
         "ids": [
             "tekavo-computer-table",
             "green-soul-venue-study-desk",
@@ -33,7 +33,7 @@
     },
     {
         "title": "best-10-webcams-under-10000-india-2025",
-        "category": "webcams",
+        "category": "webcam",
         "ids": [
             "emeet-nova-4k-webcam",
             "hp-620-fhd-webcam",
@@ -65,7 +65,7 @@
     },
     {
         "title": "best-5-laptops-under-60000",
-        "category": "laptops",
+        "category": "laptop",
         "ids": [
             "asus-vivobook-16x",
             "hp-pavilion-15",
@@ -76,7 +76,7 @@
     },
     {
         "title": "best-10-keyboards-under-4000",
-        "category": "keyboards",
+        "category": "keyboard",
         "ids": [
             "evofox-ronin-tkl-wireless",
             "kreo-hive-65",
@@ -92,7 +92,7 @@
     },
     {
         "title": "best-10-headphones-under-5000",
-        "category": "headphones",
+        "category": "headphone",
         "ids": [
             "hyperx-cloud-stinger-2",
             "logitech-g335",
