@@ -51,9 +51,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
     const category = params.category || "All";
     const sort = params.sort || "";
     const idsParam = params.ids || null;
-    // Normalize `q` param: some clients may send spaces as '+' (form-style) or as '%20'.
-    const rawQ = params.q || null;
-    const queryText = rawQ ? decodeURIComponent(String(rawQ)).replace(/\+/g, " ") : null;
+    // Next.js already decoded the query, including form-encoded spaces.
+    const queryText = params.q ? String(params.q) : null;
     const noResultsParam = params.noResults || null;
     
     // Use standard products per page for all searches

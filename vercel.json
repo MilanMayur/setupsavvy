@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "review-setupsavvy-20261227": false
+      "review-setupsavvy-20261227": false,
+      "main": false
     }
   }
 }
