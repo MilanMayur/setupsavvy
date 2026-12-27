@@ -1,6 +1,13 @@
 //app/terms/page.tsx
 import AdUnit from "@/components/adUnit";
 import { Scale, Shield, Info } from "lucide-react";
+import { siteUrl } from "@/lib/site";
+
+export const metadata = {
+    title: "Terms and Conditions | SetupSavvy",
+    description: "Read the terms for using SetupSavvy, including how they cover site content, intellectual property and disclaimers.",
+    alternates: { canonical: siteUrl("/terms-and-conditions") },
+};
 
 export default function TermsPage() {
     return (
@@ -9,9 +16,6 @@ export default function TermsPage() {
                 <Scale className="w-7 h-7 text-blue-600" />
                 Terms & Conditions
             </h1>
-            <p className="text-sm text-gray-500 mb-6">
-                Last updated: {new Date().toLocaleDateString()}
-            </p>
 
             <p className="mb-6 text-gray-700 leading-relaxed">
                 Welcome to <strong>SetupSavvy</strong>! By accessing our website (

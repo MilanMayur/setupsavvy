@@ -1,67 +1,29 @@
-//app/sitemap.ts
-import { MetadataRoute } from "next";
-import blogs from "@/data/blogs.json"; 
-import { products } from "@/data/products"
+import type { MetadataRoute } from "next";
+import { products } from "@/data/products";
+import { getPublishedPosts } from "@/lib/blog";
+import { siteUrl } from "@/lib/site";
 
-interface BlogPost {
-    slug: string;
-    date?: string;
-}
-
-interface Product {
-    id: string;
-    updatedAt?: string;
-}
+export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
-        {
-            url: "https://www.setupsavvy.in/",
-            lastModified: new Date(),
-            changeFrequency: "weekly" as const,
-            priority: 1.0,
-        },
-        ...blogs.map((post: BlogPost) => ({
-            url: `https://www.setupsavvy.in/blog/${post.slug}`,
-            lastModified: post.date ? new Date(post.date) : new Date(),
+        { url: siteUrl("/"), changeFrequency: "weekly", priority: 1 },
+        { url: siteUrl("/blog"), changeFrequency: "weekly", priority: 0.9 },
+        ...getPublishedPosts().map(post => ({
+            url: siteUrl(`/blog/${post.slug}`),
+            lastModified: post.date,
             changeFrequency: "weekly" as const,
             priority: 0.8,
         })),
-        {
-          url: "https://www.setupsavvy.in/products",
-          lastModified: new Date(),
-          changeFrequency: "weekly" as const,
-          priority: 0.9,
-        },
-        ...products.map((product: Product) => ({
-            url: `https://www.setupsavvy.in/products/${product.id}`,
-            lastModified: new Date(),
+        { url: siteUrl("/products"), changeFrequency: "weekly", priority: 0.9 },
+        ...products.map(product => ({
+            url: siteUrl(`/products/${product.id}`),
             changeFrequency: "weekly" as const,
             priority: 0.7,
         })),
-        {
-            url: "https://www.setupsavvy.in/about",
-            lastModified: new Date(),
-            changeFrequency: "yearly" as const,
-            priority: 0.5,
-        },
-        {
-            url: "https://www.setupsavvy.in/contact",
-            lastModified: new Date(),
-            changeFrequency: "yearly" as const,
-            priority: 0.5,
-        },
-        {
-            url: "https://www.setupsavvy.in/privacy-policy",
-            lastModified: new Date(),
-            changeFrequency: "yearly" as const,
-            priority: 0.3,
-        },
-        {
-            url: "https://www.setupsavvy.in/terms-and-conditions",
-            lastModified: new Date(),
-            changeFrequency: "yearly" as const,
-            priority: 0.3,
-        },
+        { url: siteUrl("/about"), changeFrequency: "yearly", priority: 0.5 },
+        { url: siteUrl("/contact"), changeFrequency: "yearly", priority: 0.5 },
+        { url: siteUrl("/privacy-policy"), changeFrequency: "yearly", priority: 0.3 },
+        { url: siteUrl("/terms-and-conditions"), changeFrequency: "yearly", priority: 0.3 },
     ];
 }

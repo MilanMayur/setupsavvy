@@ -1,6 +1,13 @@
 //app/about/page.tsx
 import AdUnit from "@/components/adUnit";
 import { Lightbulb, Rocket, Users } from "lucide-react";
+import { siteUrl } from "@/lib/site";
+
+export const metadata = {
+    title: "About SetupSavvy",
+    description: "Learn how SetupSavvy helps Indian buyers compare tech products and plan a desk for work, study or gaming.",
+    alternates: { canonical: siteUrl("/about") },
+};
 
 export default function AboutPage() {
     return (

@@ -13,7 +13,6 @@
             "PCIe 5.0 and 4.0 support ensures compatibility with next-gen GPUs and SSDs"
         ],
         "cons": [
-            "No integrated graphics (requires discrete GPU)",
             "High power consumption and thermal output under load",
             "Expensive compared to other 13th Gen options"
         ],
@@ -23,12 +22,12 @@
             "Generation": "13th Gen (Raptor Lake)",
             "Socket": "LGA1700",
             "Core / Threads": "24 Cores (8P + 16E) / 32 Threads",
-            "Base Clock": "3.2 GHz (P-Cores) / 2.2 GHz (E-Cores)",
+            "Base Clock": "3.2 GHz (P-cores) / 2.4 GHz (E-cores)",
             "Max Turbo Clock": "Up to 6.0 GHz",
             "Cache": "36 MB Intel Smart Cache",
             "TDP / Power": "150 W Base / Up to 253 W Turbo",
             "Memory Support": "DDR5 up to 5600 MT/s, DDR4 up to 3200 MT/s",
-            "Integrated Graphics": "None (Discrete GPU Required)",
+            "Integrated Graphics": "Intel UHD Graphics 770",
             "Overclocking": "Yes (Unlocked)",
             "Architecture": "Raptor Lake (Intel 7 Process)",
             "PCIe Version": "PCIe 5.0 & 4.0",
@@ -93,7 +92,6 @@
             "Supports PCIe 5.0 for next-generation GPU and SSDs"
         ],
         "cons": [
-            "No integrated graphics information provided (requires discrete GPU in some configurations)",
             "Higher power consumption under load",
             "Requires 600-series motherboard with potential BIOS update"
         ],
@@ -116,8 +114,7 @@
             "Included Cooler": "None",
             "Technologies": "Intel Turbo Boost, Intel Hyper-Threading, Hybrid Performance Architecture",
             "Geekbench Score": "Single-Core: ~2,850, Multi-Core: ~16,700",
-            "UserBenchmark Score": "Gaming: 85%, Desktop: 88%, Workstation: 82%",
-            "Items Included": "Logitech G Pro X Gaming Wired Over Ear Headphones with Mic, Logitech G PRO X Superlight Wireless USB Gaming Mouse, Logitech G PRO Mechanical Gaming Keyboard"
+            "UserBenchmark Score": "Gaming: 85%, Desktop: 88%, Workstation: 82%"
         }
     },
     {
@@ -131,10 +128,9 @@
             "Max boost clock up to 5.2 GHz for strong single-core performance",
             "Supports PCIe 5.0 & 4.0 for next-gen GPUs and SSDs",
             "DDR4 & DDR5 memory support for versatile system builds",
-            "Unlocked for overclocking with Intel Turbo Boost Max Technology 3.0"
+            "Intel Turbo Boost Max Technology 3.0"
         ],
         "cons": [
-            "Discrete graphics required (no integrated GPU)",
             "Higher power draw under load",
             "Requires 600 or 700 series motherboard with potential BIOS update"
         ],
@@ -144,17 +140,17 @@
             "Generation": "13th Gen (Raptor Lake)",
             "Socket": "LGA1700",
             "Core / Threads": "16 (8P + 8E) / 24 Threads",
-            "Base Clock": "2.1 GHz (E-cores) / 3.4 GHz (P-cores)",
+            "Base Clock": "2.1 GHz (P-cores) / 1.5 GHz (E-cores)",
             "Max Turbo Clock": "Up to 5.2 GHz",
             "Cache": "30 MB Intel Smart Cache",
             "TDP / Power": "65 W (Base) / ~219 W (Max Turbo)",
             "Memory Support": "DDR4 up to 3200 MT/s, DDR5 up to 5600 MT/s",
-            "Integrated Graphics": "None (Discrete GPU required)",
-            "Overclocking": "Yes (Unlocked)",
+            "Integrated Graphics": "Intel UHD Graphics 770",
+            "Overclocking": "No (Locked)",
             "Architecture": "Raptor Lake (Intel 7)",
             "PCIe Version": "PCIe 5.0 & 4.0",
             "Supported Chipsets": "Intel 600 & 700 Series",
-            "Included Cooler": "None",
+            "Included Cooler": "Intel Laminar RM1 (boxed version)",
             "Technologies": "Intel Turbo Boost Max 3.0, Hybrid Performance Architecture, Intel Optane Memory support",
             "Geekbench Score": "Single-Core: ~3,150, Multi-Core: ~26,400",
             "UserBenchmark Score": "Gaming: 92%, Desktop: 90%, Workstation: 88%"
@@ -211,7 +207,7 @@
             "High boost clock up to 5.2 GHz for responsive single-core workloads",
             "Supports PCIe 5.0 & 4.0 for next-gen graphics and storage",
             "Turbo Boost Max Technology 3.0 optimizes heavy workloads",
-            "Includes Intel Laminar RH1 Cooler"
+            "Boxed version includes an Intel Laminar RM1 cooler"
         ],
         "cons": [
             "Discrete graphics required (no integrated GPU)",
@@ -224,17 +220,17 @@
             "Generation": "13th Gen (Raptor Lake)",
             "Socket": "LGA1700",
             "Core / Threads": "16 (8P + 8E) / 24 Threads",
-            "Base Clock": "2.1 GHz (E-cores) / 3.4 GHz (P-cores)",
+            "Base Clock": "2.1 GHz (P-cores) / 1.5 GHz (E-cores)",
             "Max Turbo Clock": "Up to 5.2 GHz",
             "Cache": "30 MB Intel Smart Cache",
             "TDP / Power": "65 W (Base) / ~219 W (Max Turbo)",
             "Memory Support": "DDR4 up to 3200 MT/s, DDR5 up to 5600 MT/s",
             "Integrated Graphics": "None (Discrete GPU required)",
-            "Overclocking": "Yes (Unlocked)",
+            "Overclocking": "No (Locked)",
             "Architecture": "Raptor Lake (Intel 7)",
             "PCIe Version": "PCIe 5.0 & 4.0",
             "Supported Chipsets": "Intel 600 & 700 Series",
-            "Included Cooler": "Intel Laminar RH1 Cooler",
+            "Included Cooler": "Intel Laminar RM1 (boxed version)",
             "Technologies": "Intel Turbo Boost Max 3.0, Intel Optane Memory support, Hybrid Performance Architecture",
             "Geekbench Score": "Single-Core: ~2,980, Multi-Core: ~21,400",
             "UserBenchmark Score": "Gaming: 94%, Desktop: 92%, Workstation: 89%"
@@ -608,33 +604,33 @@
         "pros": [
             "High boost clock up to 5.5 GHz for excellent single-threaded performance",
             "Large 30 MB cache improves data access and processing speed",
-            "Supports modern LGA1700 socket and platforms",
+            "20 cores for multitasking (8 performance and 12 efficient cores)",
             "Strong performance for gaming, content creation, and multitasking",
             "Efficient power management and improved thermal performance compared to previous generations"
         ],
         "cons": [
             "High-end pricing may not suit budget builds",
             "No stock cooler included — requires aftermarket cooling",
-            "DDR5 and PCIe 5.0 support depends on motherboard selection"
+            "Requires an LGA1851 motherboard and DDR5 memory"
         ],
         "category": "Processor",
         "rating": 4.6,
         "details": {
-            "Generation": "Ultra 7 Series (Intel 14th Gen / Raptor Lake Refresh Ultra)",
-            "Socket": "LGA1700",
-            "Core / Threads": "8 Cores / 16 Threads (Exact P/E core split not specified)",
-            "Base Clock": "3.9 GHz (estimated typical base)",
+            "Generation": "Intel Core Ultra Series 2 (Arrow Lake)",
+            "Socket": "LGA1851",
+            "Core / Threads": "20 (8P + 12E) / 20 Threads",
+            "Base Clock": "3.9 GHz (P-cores) / 3.3 GHz (E-cores)",
             "Max Turbo Clock": "Up to 5.5 GHz",
             "Cache": "30 MB Intel Smart Cache",
-            "TDP / Power": "125 W (Base, estimated)",
-            "Memory Support": "DDR5 up to 5600 MT/s, DDR4 up to 3200 MT/s",
-            "Integrated Graphics": "Intel UHD Graphics (Exact model may vary)",
+            "TDP / Power": "125 W Base / Up to 250 W Turbo",
+            "Memory Support": "DDR5 up to 6400 MT/s",
+            "Integrated Graphics": "Intel Graphics",
             "Overclocking": "Yes (Unlocked)",
-            "Architecture": "Raptor Lake Refresh Ultra (Intel 14th Gen)",
+            "Architecture": "Arrow Lake",
             "PCIe Version": "PCIe 5.0 & 4.0",
-            "Supported Chipsets": "Intel 600 and 700 Series (LGA1700)",
+            "Supported Chipsets": "Intel 800 Series (LGA1851)",
             "Included Cooler": "No (aftermarket required)",
-            "Technologies": "Intel Hyper-Threading, Intel Turbo Boost, Intel Deep Learning Boost, Intel Quick Sync Video",
+            "Technologies": "Intel Turbo Boost, Intel Deep Learning Boost, Intel Quick Sync Video",
             "Geekbench Score": "Single-Core: ~3,150, Multi-Core: ~18,500",
             "UserBenchmark Score": "Gaming: 95%, Desktop: 92%, Workstation: 88%"
         }

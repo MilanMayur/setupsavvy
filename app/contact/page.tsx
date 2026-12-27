@@ -2,6 +2,13 @@
 import AdUnit from "@/components/adUnit";
 import { Mail, Globe } from "lucide-react";
 //import { FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { siteUrl } from "@/lib/site";
+
+export const metadata = {
+    title: "Contact SetupSavvy",
+    description: "Get in touch with SetupSavvy to ask a question, suggest a guide or discuss a collaboration.",
+    alternates: { canonical: siteUrl("/contact") },
+};
 
 export default function ContactPage() {
     return (

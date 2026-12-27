@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
+    "test": "node --test tests/*.test.mjs",
     "type-check": "tsc --noEmit",
     "build:analyze": "ANALYZE=true next build",
     "build:production": "NODE_ENV=production next build",

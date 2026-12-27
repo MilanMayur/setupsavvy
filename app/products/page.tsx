@@ -7,6 +7,7 @@ import Pagination from "@/components/pagination";
 import AdUnitClient from "@/components/adUnitClient";
 import ProductFilters from "@/components/productFilters";
 import Image from "next/image";
+import { siteUrl } from "@/lib/site";
 
 type SearchParamsType = {
     page?: string;
@@ -30,6 +31,19 @@ const categories = [
 ];
 
 const productsPerPage = 24;
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SearchParamsType> }) {
+    const { category, page } = await searchParams;
+    const url = new URL(siteUrl("/products"));
+    if (category && category !== "All" && categories.includes(category)) url.searchParams.set("category", category);
+    if (Number.isSafeInteger(Number(page)) && Number(page) > 1) url.searchParams.set("page", String(Number(page)));
+    return {
+        title: "Compare work-from-home products in India | SetupSavvy",
+        description: "Browse laptops, monitors, desk accessories and computer components by category and compare catalog prices.",
+        alternates: { canonical: url.href },
+        openGraph: { url: url.href },
+    };
+}
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<SearchParamsType & { ids?: string; q?: string; noResults?: string }> }) {
     const params = await searchParams;

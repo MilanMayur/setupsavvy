@@ -1,19 +1,21 @@
 //components/blogCard.tsx
 import Image from "next/image";
 import Link from "next/link";
+import { purchaseLink } from "@/lib/amazonProductUrl.mjs";
 
 interface ProductProps {
     id: string;
     name: string;
     price: string;
-    url: string;
+    url?: string;
     image: string;
     pros: string[];
     cons: string[];
     rating: number;
 }
 
-export default function BlogCard({ id, name, price, url, image, pros, cons, rating }: ProductProps) {
+export default function BlogCard({ id, name, price, url, image, rating }: ProductProps) {
+    const purchase = purchaseLink(id, url);
     return (
         <div className="bg-white border shadow-md hover:shadow-xl hover:scale-[1.02] 
                         rounded-2xl p-4 max-w-sm transition overflow-hidden">
@@ -38,13 +40,16 @@ export default function BlogCard({ id, name, price, url, image, pros, cons, rati
                 </div>
             </Link>
 
-            <Link
-                href={url}
-                target="_blank"
-                className="block bg-blue-600 text-white text-center px-2 py-2 rounded-lg font-medium hover:bg-blue-700 transition"
-            >
-                Buy on Amazon
-            </Link>
+            {purchase && (
+                <a
+                    href={purchase.href}
+                    target="_blank"
+                    rel={purchase.rel}
+                    className="block bg-blue-600 text-white text-center px-2 py-2 rounded-lg font-medium hover:bg-blue-700 transition"
+                >
+                    {purchase.label}
+                </a>
+            )}
 
             {/*<div className="mt-3">
                 <p className="font-semibold text-gray-700">✅ Pros:</p>

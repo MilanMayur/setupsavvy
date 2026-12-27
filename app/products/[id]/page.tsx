@@ -1,37 +1,36 @@
 //app/products/[id]/page.tsx
 import AdUnit from "@/components/adUnit";
-import { products, productsById, type Product } from "@/data/products";
+import { productsById, type Product } from "@/data/products";
 import Image from "next/image";
-import Link from "next/link";
+import { purchaseLink } from "@/lib/amazonProductUrl.mjs";
+import { siteUrl } from "@/lib/site";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 type Props = {
     params: Promise<{ id: string }>;
 };
 
+function findProduct(id: string): Product {
+    if (!Object.hasOwn(productsById, id)) notFound();
+    return productsById[id];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    const { id } = await params;
-    const product: Product | undefined = products.find(p => p.id === id);
-  
-    if (!product) {
-        return {
-            title: "Product Not Found | SetupSavvy.in",
-            description: "The product you are looking for does not exist.",
-        };
-    }
-  
+    const product = findProduct((await params).id);
+    const canonical = siteUrl(`/products/${product.id}`);
+    const description = `Compare ${product.name} specs and trade-offs. Catalog price ₹${product.price}.`;
     return {
         title: `${product.name} | SetupSavvy.in`,
-        description: product.details
-            ?  "Check full specifications, pros & cons, and price."
-            : `Buy ${product.name} at the best price.`,
+        description,
+        alternates: { canonical },
         openGraph: {
             title: product.name,
-            description: "Check full specifications, pros & cons, and price.",
-            url: `https://setupsavvy.in/products/${product.id}`,
+            description,
+            url: canonical,
             images: [
                 {
-                    url: product.image,
+                    url: siteUrl(product.image),
                     alt: product.name,
                 },
             ],
@@ -40,12 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProductDetail({ params }: Props) {
-    const { id } = await params;
-    const product: Product | undefined = productsById[id];
-
-    if (!product) {
-        return <p className="text-center mt-20">Product not found.</p>;
-    }
+    const product = findProduct((await params).id);
+    const purchase = purchaseLink(product.id, product.url);
 
     return (
         <section className="max-w-4xl mx-auto p-6">
@@ -154,20 +149,21 @@ export default async function ProductDetail({ params }: Props) {
                     </div>
                     )}
 
-                    {/* Buy on Amazon Button */}
-                    <div className="text-center">
-                        <p className="text-gray-600 mb-6">
-                            Click below to check details on Amazon.
-                        </p>
-                        <Link
-                            href={product.url ?? "www.amazon.in"}
-                            target="_blank"
-                            className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg 
-                                font-semibold hover:bg-blue-700 transition"
-                        >
-                            Buy on Amazon
-                        </Link>
-                    </div>
+                    {purchase ? (
+                        <div className="text-center">
+                            <a
+                                href={purchase.href}
+                                target="_blank"
+                                rel={purchase.rel}
+                                className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg
+                                    font-semibold hover:bg-blue-700 transition"
+                            >
+                                {purchase.label}
+                            </a>
+                        </div>
+                    ) : (
+                        <p className="text-center text-gray-600">Purchase link unavailable for this model.</p>
+                    )}
                 </div>
 
                 {/* AdSense Ad Unit */}

@@ -5,6 +5,9 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import Script from "next/script";
 import { WebVitals } from "@/components/webVitals";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata = { metadataBase: new URL(SITE_URL) };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
     return (

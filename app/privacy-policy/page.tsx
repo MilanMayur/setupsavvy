@@ -1,6 +1,13 @@
 //app/privacy-policy/page.tsx
 import AdUnit from "@/components/adUnit";
 import { ShieldCheck, Shield, Info, Globe, UserCheck } from "lucide-react";
+import { siteUrl } from "@/lib/site";
+
+export const metadata = {
+    title: "Privacy Policy | SetupSavvy",
+    description: "Read how SetupSavvy collects and uses information, including how Google AdSense works on the site.",
+    alternates: { canonical: siteUrl("/privacy-policy") },
+};
 
 export default function PrivacyPolicyPage() {
     return (
@@ -9,10 +16,6 @@ export default function PrivacyPolicyPage() {
                 <ShieldCheck className="w-7 h-7 text-blue-600" />
                 Privacy Policy
             </h1>
-
-            <p className="text-sm text-gray-500 mb-6">
-                Last updated: {new Date().toLocaleDateString()}
-            </p>
 
             <p className="text-gray-600 mb-6">
                 At <strong>SetupSavvy</strong>, accessible from{" "}

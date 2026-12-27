@@ -1,13 +1,11 @@
 //app/blog/page.tsx
-import blogs from "@/data/blogs.json";
+import { getPublishedPosts } from "@/lib/blog";
+import { siteUrl } from "@/lib/site";
 import AdUnit from "@/components/adUnit";
 import Pagination from "@/components/pagination";
 import BlogPostCard from "@/components/blogPostCard";
 
-export const metadata = {
-    title: "SetupSavvy.in Blog - Reviews, Guides & Top Picks",
-    description: "Read our expert reviews, buying guides, and curated lists of the best laptops, headsets, chairs, and accessories in India.",
-};
+export const dynamic = "force-dynamic";
 
 type SearchParamsType = {
     page?: string;
@@ -15,26 +13,23 @@ type SearchParamsType = {
 
 const BLOGS_PER_PAGE = 12;
 
+function pageNumber(params: SearchParamsType) {
+    const page = Number(params.page);
+    return Number.isSafeInteger(page) && page > 0 ? page : 1;
+}
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<SearchParamsType> }) {
+    const page = pageNumber(await searchParams);
+    return {
+        title: `SetupSavvy.in Blog - Reviews, Guides & Top Picks${page > 1 ? " - Page " + page : ""}`,
+        description: "Read reviews, buying guides and curated lists of laptops, headsets, chairs and accessories in India.",
+        alternates: { canonical: siteUrl(page === 1 ? "/blog" : `/blog?page=${page}`) },
+    };
+}
+
 export default async function BlogIndex({ searchParams }: { searchParams: Promise<SearchParamsType> }) {
-    const params = await searchParams;
-    const currentPage = Number(params.page) || 1;
-
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-    const availableBlogs = blogs
-        .filter(post => {
-            const [year, month, day] = post.date.split("-").map(Number);
-            const blogDate = new Date(year, month - 1, day); // normalized midnight
-            return blogDate.getTime() <= today.getTime();
-        })
-        .sort((a, b) => {
-            const [aYear, aMonth, aDay] = a.date.split("-").map(Number);
-            const [bYear, bMonth, bDay] = b.date.split("-").map(Number);
-            const aDate = new Date(aYear, aMonth - 1, aDay);
-            const bDate = new Date(bYear, bMonth - 1, bDay);
-            return bDate.getTime() - aDate.getTime(); // newest first
-        });
+    const currentPage = pageNumber(await searchParams);
+    const availableBlogs = getPublishedPosts();
 
     // Pagination
     const startIndex = (currentPage - 1) * BLOGS_PER_PAGE;

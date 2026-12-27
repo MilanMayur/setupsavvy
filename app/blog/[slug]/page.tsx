@@ -6,8 +6,12 @@ import Image from "next/image";
 import BlogCard from "@/components/blogCard";
 import AdUnit from "@/components/adUnit";
 import FaqSection from "@/components/faqSection";
-import blogs from "@/data/blogs.json";
+import { getPublishedPost } from "@/lib/blog";
+import { articleJsonLd } from "@/lib/publication.mjs";
+import { siteUrl } from "@/lib/site";
 import { getCuratedProductsBySlug } from "@/data/products";
+
+export const dynamic = "force-dynamic";
 
 type BlogPageProps = {
   params: Promise<{ slug: string }>;
@@ -15,22 +19,19 @@ type BlogPageProps = {
 
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
     const { slug } = await params;
-    const post = blogs.find((b) => b.slug === slug);
-
-    if (!post) {
-        return { 
-            title: "Blog Not Found | SetupSavvy.in",
-            description: "The blog you are looking for does not exist.", 
-        };
-    }
+    const post = getPublishedPost(slug);
+    if (!post) notFound();
+    const canonical = siteUrl(`/blog/${post.slug}`);
 
     return {
         title: `${post.title} | SetupSavvy.in`,
         description: post.description || "Read this blog on SetupSavvy",
+        alternates: { canonical },
         openGraph: {
             title: post.title,
             description: post.description || "Read this blog on SetupSavvy",
-            url: `https://www.setupsavvy.in/blog/${post.slug}`,
+            url: canonical,
+            publishedTime: `${post.date}T00:00:00+05:30`,
             images: [
                 {
                     url: post.image,
@@ -47,19 +48,27 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
 
 export default async function BlogPost({ params }: BlogPageProps) { 
     const { slug } = await params;
-    const post = blogs.find((b) => b.slug === slug);
+    const post = getPublishedPost(slug);
 
     if (!post) return notFound();
 
     const selectedProducts = getCuratedProductsBySlug(slug);
+    const nextPost = post.next && getPublishedPost(post.next.link);
 
     return (
         <article className="container mx-auto py-10 px-4">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: articleJsonLd(post, siteUrl(`/blog/${post.slug}`), siteUrl(post.image)),
+                }}
+            />
 
             {/* Title + Date */}
             <h1 className="text-3xl font-bold mb-4">{post.title}</h1>
             <p className="text-gray-500 text-sm mb-6">
                 {new Date(post.date).toLocaleDateString("en-IN", {
+                    timeZone: "Asia/Kolkata",
                     year: "numeric",
                     month: "long",
                     day: "numeric",
@@ -133,6 +142,13 @@ export default async function BlogPost({ params }: BlogPageProps) {
             {/* AdSense Ad Unit */}
             <AdUnit slot="1234567890" />
 
+            {/* Note */}
+            {post.note && (
+                <p className="text-sm my-5 italic bg-yellow-100 text-gray-700 border-l-4 border-yellow-500 pl-2">
+                    {post.note}
+                </p>
+            )}
+
             {/* Product List */}
             <div className="grid gap-6 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                 {selectedProducts.map((product) => (
@@ -140,21 +156,12 @@ export default async function BlogPost({ params }: BlogPageProps) {
                         key={product.id}
                         {...product}
                         price={product.price.toString()}
-                        url={product.url ?? ""}
                         pros={Array.isArray(product.pros) ? product.pros : []}
                         cons={Array.isArray(product.cons) ? product.cons : []}
                         rating={product.rating ?? 0}
                     />
                 ))}
             </div>
-
-            {/* Note */}
-            {post.note && (
-                <p className="text-sm mt-5 italic bg-yellow-100 text-gray-700 border-l-4 
-                                border-yellow-500 pl-2">
-                    {post.note}
-                </p>
-            )}
 
             {/* AdSense Ad Unit */}
             <AdUnit slot="1234567890" />
@@ -192,14 +199,14 @@ export default async function BlogPost({ params }: BlogPageProps) {
             )}
 
             {/* Next Blog */}
-            {post.next && (
+            {nextPost && (
             <div className="mt-12 border-t pt-6">
                 <h3 className="text-lg font-semibold dark:text-gray-200 mb-2">📖 Read Next:</h3>
                 <Link
-                    href={`/blog/${post.next.link}`}
+                    href={`/blog/${nextPost.slug}`}
                     className="text-blue-600 dark:text-white hover:text-blue-800 font-medium transition"
                 >
-                    {post.next.title} →
+                    {nextPost.title} →
                 </Link>
             </div>
             )}

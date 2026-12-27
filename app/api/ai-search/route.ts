@@ -59,18 +59,18 @@ export async function POST(req: NextRequest) {
     }
 
     // Execute search with timeout
-    const timeoutPromise = new Promise((_, reject) => {
+    const timeoutPromise = new Promise<never>((_, reject) => {
       setTimeout(() => reject(new Error('Search timeout')), 10000); // 10 second timeout
     });
     
     const searchPromise = runSearch(query, { debug: Boolean(body?.debug) });
-    const result = await Promise.race([searchPromise, timeoutPromise]) as Record<string, unknown>;
+    const result = await Promise.race([searchPromise, timeoutPromise]);
     
     const processingTime = Date.now() - startTime;
     
     // Add performance metadata
     const response = {
-      ...(result as object),
+      ...result,
       metadata: {
         processingTime,
         timestamp: new Date().toISOString(),
@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
     };
     
     // Log successful searches for analytics
-    console.log(`Search: \"${query}\" - ${(result as { results?: unknown[] })?.results?.length || 0} results - ${processingTime}ms`);
+    console.log(`Search: \"${query}\" - ${result.ids.length} results - ${processingTime}ms`);
     
     return NextResponse.json(response);
     

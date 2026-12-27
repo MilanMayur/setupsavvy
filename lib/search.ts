@@ -727,10 +727,10 @@ async function parseSearchQuery(query: string): Promise<SearchCriteria | null> {
         const cleanCriteria = {
           category: result.criteria.category,
           features: Object.fromEntries(
-            Object.entries(result.criteria.features).filter(([_, v]) => v !== null)
+            Object.entries(result.criteria.features).filter(([, v]) => v !== null)
           ),
           specs: Object.fromEntries(
-            Object.entries(result.criteria.specs).filter(([_, v]) => v !== null)
+            Object.entries(result.criteria.specs).filter(([, v]) => v !== null)
           ),
         };
         
@@ -1493,6 +1493,18 @@ function buildFallbackResponse(results: Product[], normalizedQuery: string, orig
 // Main search function
 export default async function search(query: string, opts?: { debug?: boolean }) {
   console.log(`🔍 Starting search for "${query}", total products available: ${allProducts.length}`);
+
+  // Keep model suffixes intact before a broad CPU category match can hide the variant.
+  const key = query.toLowerCase().replace(/[\s-]+/g, '');
+  if (/\d/.test(key)) {
+    const exact = allProducts.filter(product => {
+      if (product.category !== 'Processor') return false;
+      const id = product.id.replaceAll('-', '');
+      return key === id || key === id.replace(/^(intel|amd)/, '') ||
+        key === id.replace(/^intelcore/, '') || key === id.replace(/^intelcore/, 'intel');
+    });
+    if (exact.length) return buildFallbackResponse(exact, query, query, opts);
+  }
   
   // Apply typo correction
   const correctedQuery = correctTypos(query);
@@ -1505,11 +1517,6 @@ export default async function search(query: string, opts?: { debug?: boolean }) 
   const queryVariants = expandedQuery.split(' | ');
   console.log(`📚 Query variants (${queryVariants.length}):`, queryVariants);
   
-  // Normalize the query for consistent handling across AI and fallback
-  const normalizedQuery = correctedQuery
-    .replace(/(\d+)\s*(mt\/s|mts|MT\/S|MTS)\b/gi, '$1 mhz')
-    .replace(/(\d+)(mt\/s|mts|MT\/S|MTS)\b/gi, '$1mhz');
-    
   try {
     // Try AI parsing with corrected query first
     const criteria = await tryParseCriteria(correctedQuery, opts);
