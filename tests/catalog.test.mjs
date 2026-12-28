@@ -42,6 +42,17 @@ test("every catalog item has its own supported destination and the correct store
     assert.equal(stores.size, 0);
 });
 
+test("catalog prices omit the currency symbol added by product pages and cards", () => {
+    const data = new URL("../data/", import.meta.url);
+    for (const dir of readdirSync(data, { withFileTypes: true })) {
+        const file = `${dir.name}/${dir.name}.json`;
+        if (!dir.isDirectory() || !existsSync(new URL(file, data))) continue;
+        for (const { id, price } of readJson(file)) {
+            assert.doesNotMatch(String(price), /\p{Sc}/u, id + " price already includes a currency symbol");
+        }
+    }
+});
+
 test("valid Amazon product links retain their path and attribution", () => {
     for (const url of ["https://amzn.to/Abc1234", "https://www.amazon.in/dp/B012345678?tag=example"]) {
         assert.equal(amazonProductUrl(" " + url + " "), url);
